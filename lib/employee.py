@@ -187,4 +187,7 @@ class Employee:
 
     def reviews(self):
         """Return list of reviews associated with current employee"""
-        pass
+        from review import Review  # éviter les importations circulaires
+        CURSOR.execute("SELECT * FROM reviews WHERE employee_id=?", (self.id,))
+        rows = CURSOR.fetchall()
+        return [Review.instance_from_db(row) for row in rows]
